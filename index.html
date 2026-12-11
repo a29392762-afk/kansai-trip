@@ -1233,7 +1233,8 @@ function drawMap(i){const el=document.getElementById("map");if(!el)return;
    const m=L.marker(s.ll,{icon:L.divIcon({className:"",html,iconSize:all?[20,20]:[28,28],iconAnchor:all?[10,10]:[14,14]})}).addTo(MAP).bindPopup(`<b>${esc(s.n)}</b><br>${all?`Day ${j+1}・`:""}${s.t}`);
    if(!all)MK[k]=m;});
   if(line.length>1)L.polyline(line,{color:all?DCOL[j]:"#24406b",weight:3,opacity:.7,dashArray:"6 7"}).addTo(MAP);});
- if(pts.length)MAP.fitBounds(pts,{padding:[28,28],maxZoom:15});}
+ let fit=pts;if(!all&&pts.length>2){const md=a=>{const b=[...a].sort((x,y)=>x-y);return b[b.length>>1];};const mla=md(pts.map(p=>p[0])),mlo=md(pts.map(p=>p[1]));const core=pts.filter(p=>Math.abs(p[0]-mla)<.12&&Math.abs(p[1]-mlo)<.12);if(core.length>=2)fit=core;}
+ if(fit.length)MAP.fitBounds(fit,{padding:[28,28],maxZoom:15});}
 
 /* ================= guide (spots / food / shopping / must-read / saved) ================= */
 const GCATS=[["spot","景點","spot"],["food","美食","food"],["shop","逛街","bag"],["read","必讀","read"],["fav","收藏","mark"]];
