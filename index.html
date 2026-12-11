@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>大阪・神戶七日行</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#eef1f5">
+<meta name="theme-color" content="#f2f2f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -377,7 +377,7 @@ input.mini{width:68px;border:1px solid var(--rule);border-radius:8px;padding:3px
 
 /* ===== v3: modern — snowy mountains, white glass, SF/PingFang, black accents ===== */
 :root{
-  --paper:#eef1f5; --paper2:#ffffff; --sumi:#1c1c1e; --sumi2:#636366; --sumi3:#a1a1a6; --rule:#e5e5ea;
+  --paper:#f2f2f7; --paper2:#ffffff; --sumi:#1c1c1e; --sumi2:#636366; --sumi3:#a1a1a6; --rule:#e5e5ea;
   --ai:#1c1c1e; --ai2:#636366; --ai-bg:#f2f2f7; --shu:#e5484d; --shu-bg:#fdecec; --kin:#b08a3e;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
   --mincho:var(--sans);
@@ -508,6 +508,100 @@ details.g summary .no{background:#1c1c1e;border-radius:6px}
 .bn::after,.hero2::after{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,rgba(20,32,50,.38),rgba(20,32,50,0));pointer-events:none}
 .bn .tx,.hero2 .ht,.hero2 .cd{z-index:1}
 .hero2 .cd .lb{display:none}
+
+/* ===== v4: clean modern (iOS-like) — plain background, solid cards, compact, standard tab bar ===== */
+:root{--paper:#f2f2f7;--paper2:#fff;--sumi:#1c1c1e;--sumi2:#6c6c70;--sumi3:#aeaeb2;--rule:#e5e5ea;
+ --ai:#007aff;--ai2:#5a9cff;--ai-bg:#e8f1ff;--shu:#ff3b30;--shu-bg:#ffecea;--glass:#fff;--sh:0 1px 2px rgba(0,0,0,.04);--r:14px}
+body{font-size:15px;line-height:1.55;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.glass,.card,details.g,.sc{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:14px;box-shadow:var(--sh)}
+.glass{margin:10px 16px;padding:12px 14px}.card{margin:10px 16px;padding:12px 14px}
+.card h3{font-size:15.5px;margin:0 0 6px}
+.gh{margin-bottom:8px}.gh b{font-size:15.5px}
+.gh>svg{width:16px;height:16px;padding:5px;border-radius:8px;background:var(--ai)}
+.bn::after,.hero2::after{display:none}
+/* large title header */
+.lt{padding:calc(14px + env(safe-area-inset-top,0px)) 20px 2px}
+.lt .en2{font-size:12px;font-weight:600;color:var(--sumi3);letter-spacing:.06em}
+.lt h1{margin:0;font-size:32px;font-weight:800;letter-spacing:.01em;line-height:1.2}
+.lt p{margin:2px 0 0;color:var(--sumi2);font-size:13.5px}
+.ov{margin-top:0}
+.back{margin:12px 16px 0;color:var(--ai);font-weight:500}
+/* standard tab bar */
+.nav{left:0;right:0;bottom:0;border-radius:0;border:0;border-top:.5px solid rgba(60,60,67,.18);background:rgba(249,249,251,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:none;padding:5px 8px calc(4px + env(safe-area-inset-bottom,0px))}
+.nav .in{grid-template-columns:repeat(5,1fr)}
+.nb{font-size:10.5px;padding:3px 0;border-radius:0;color:#8e8e93}
+.nb svg{width:25px;height:25px}
+.nb[aria-current="page"]{background:none;color:var(--ai);font-weight:600}
+.nb[aria-current="page"] svg{color:var(--ai)}
+/* home */
+.cdrow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.cdrow .u{background:#fff;border-radius:12px;padding:4px 10px;text-align:center;min-width:52px;box-shadow:var(--sh)}
+.cdrow .u b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.cdrow .u span{font-size:11px;color:var(--sumi2)}
+.cdrow .lb{font-size:12px;color:var(--sumi2)}
+.ap b{font-size:30px}.ap em{font-size:19px;margin-top:2px}
+.mid .no{background:var(--ai)}
+.dash svg{color:var(--ai)}
+.tear{margin:10px -14px 8px}
+.hc-top .hn b{font-size:18px}.io{padding:8px 12px;background:#f7f7fa}.io b{font-size:22px}
+.dl{padding:9px 0}.dl .k{font-size:13.5px;background:var(--ai-bg);color:var(--ai)}
+.dl.today .k{background:var(--ai);color:#fff}.dl b{font-size:14.5px}
+.bar i{background:var(--ai)}
+.sec{font-size:18px;margin:18px 20px 4px}
+/* itinerary */
+.mapbox{margin:10px 16px 0;border-radius:14px;box-shadow:var(--sh)}
+#map{height:230px}
+.mall{color:var(--ai)}
+.days{background:rgba(242,242,247,.94);padding:10px 16px 6px}
+.dp{border:0;border-radius:10px;padding:5px 12px;box-shadow:var(--sh);background:#fff;font-size:13.5px}
+.dp[aria-selected="true"]{background:var(--ai)}
+.dhead{margin:12px 16px 0;gap:12px}
+.dhead .stamp{width:46px;height:46px;border-radius:12px;background:var(--ai)}
+.dhead .stamp b{font-size:19px}.dhead .stamp small{font-size:9px}
+.dhead h1{font-size:19px}
+.tl2{margin:10px 16px 0}
+.sc{padding:10px 12px;grid-template-columns:26px 1fr;gap:9px}
+.num{width:24px;height:24px;font-size:12px;background:var(--ai)}
+.stt b{font-size:15.5px}.sn{font-size:15px}
+.sc .d,.mvr .d{font-size:13px}
+.leg,.mvr{padding:6px 0 6px 20px;margin-left:12px}
+.mvr .lic{width:24px;height:24px;margin-left:-33px}
+.pin{background:var(--ai)}
+.btn.sm{padding:3px 10px;font-size:12px;margin-top:5px}
+.btn{background:var(--ai-bg);color:var(--ai)}
+.btn.solid{background:var(--ai);color:#fff}
+.btn.ghost{border:0;background:#f2f2f7;color:var(--sumi2)}
+/* tabs */
+.seg{gap:4px;background:#f2f2f7;border-radius:12px;padding:3px}
+.seg button{background:none;border-radius:9px;padding:6px 0 4px;font-size:11.5px}
+.seg button svg{width:18px;height:18px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ai);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sbox{background:#f2f2f7;margin-top:8px;padding:7px 12px}
+.sub a[aria-current="page"]{background:var(--ai)}
+/* spot cards compact */
+.hk{width:40px;height:40px;font-size:19px;border-radius:11px;background:var(--ai)}
+.hk.s{background:#ff9500}.hk.f{background:#ff3b30}
+.spot h3{font-size:15.5px}
+.stats{margin-top:9px;background:#f7f7fa;border-radius:10px}
+.stats div{padding:6px 4px}.stats b{font-size:12.5px}.stats svg{width:14px;height:14px}
+.fav[aria-pressed="true"]{color:#ff9500}
+/* lists */
+.addrow button,.bigbtn{background:var(--ai)}
+.bigbtn{padding:10px;font-size:15px;letter-spacing:.1em}
+.amt{background:#f7f7fa;padding:6px 12px}.amt input{font-size:26px}.amt>span{font-size:22px}
+.cb[aria-pressed="true"]{background:var(--ai);border-color:var(--ai)}
+.cb{width:24px;height:24px}
+.si,.ci{padding:7px 0}
+.sum2 b{font-size:21px;color:var(--sumi)}
+.cbar i{background:var(--ai)}
+.tile .ti,.tx2 .ti{background:var(--ai-bg);color:var(--ai)}
+.tile{padding:12px}.tile .ti{width:34px;height:34px;border-radius:10px}
+.grp{padding:4px 14px}
+.gi{padding-left:34px}
+details.g summary{padding:11px 14px;font-size:15.5px}
+details.g summary .no{background:var(--ai)}
+.how li::before{background:var(--ai)}
+.chip.shu{background:var(--shu-bg);color:var(--shu)}
 </style>
 </head>
 <body>
@@ -991,7 +1085,7 @@ function mtnSvg(h){const id="m"+(++__mid);
  <defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f97b0"/><stop offset=".55" stop-color="#bccbd9"/><stop offset="1" stop-color="#e6ecf2"/></linearGradient>
  <radialGradient id="${id}g" cx=".78" cy=".12" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
  <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
- <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5" stop-opacity="0"/><stop offset="1" stop-color="#eef1f5"/></linearGradient></defs>
+ <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f7" stop-opacity="0"/><stop offset="1" stop-color="#f2f2f7"/></linearGradient></defs>
  <g transform="translate(0 ${h-300})">
  <rect y="${300-h}" width="400" height="${h}" fill="url(#${id}s)"/><rect y="${300-h}" width="400" height="${h}" fill="url(#${id}g)"/>
  ${layer(150,95,11,.58,"#f4f7fa","#a9b8c8","#c5d0db",[10,34])}
@@ -1004,8 +1098,11 @@ function mtnSvg(h){const id="m"+(++__mid);
  ${flakes(18,5)}</g></svg>`;}
 function banner(title,en){return `<header class="bn">${mtnSvg(230)}<div class="tx"><div class="en2">${en}</div><h1>${title}</h1></div></header>`;}
 
+/* v4: plain large-title headers */
+function banner(title,en){return `<header class="lt"><div class="en2">${en}</div><h1>${title}</h1></header>`;}
+
 /* ================= routing ================= */
-const NAV=[["home","首頁"],["plan","行程"],["guide","攻略"],["shop","購物"],["money","記帳"],["prep","準備"],["more","更多"]];
+const NAV=[["home","首頁"],["plan","行程"],["guide","攻略"],["money","記帳"],["more","更多"]];
 const ALIAS={budget:"money",list:"prep",tool:"more",food:"guide"};
 const SUBS={stay:["住宿",()=>stayView()],weather:["天氣",()=>weatherView()],nearby:["找附近",()=>nearbyView()],jp:["日語會話",()=>jpView()],sos:["緊急聯絡",()=>sosView()]};
 let lastDay=store.get("kj-lastday","day-1"), timer=null, MAP=null, MK={};
@@ -1027,7 +1124,7 @@ function route(){
  if(SUBS[h]){renderNav("more");v.innerHTML=`<a class="back" href="#more">${I.chev}更多</a>`+SUBS[h][1]();
    if(h==="weather")loadWeather(false); if(h==="nearby")bindNearby(); return;}
  const P={guide:[guideView,bindGuide],shop:[shopView,bindShop],money:[moneyView,bindMoney],prep:[prepView,bindPrep],more:[moreView,null]}[h];
- if(P){renderNav(h);v.innerHTML=P[0]();if(P[1])P[1]();return;}
+ if(P){const sub=h==="shop"||h==="prep";renderNav(sub?"more":h);v.innerHTML=(sub?`<a class="back" href="#more">${I.chev}更多</a>`:"")+P[0]();if(P[1])P[1]();return;}
  renderNav("home");v.innerHTML=homeView();startCount();bindHome();
 }
 
@@ -1036,7 +1133,7 @@ const DEPART=new Date("2027-01-09T08:25:00+08:00");
 function startCount(){const tick=()=>{const el=document.getElementById("cd");if(!el)return;let ms=DEPART-new Date();
  if(ms<=0){el.innerHTML=`<span class="small">旅程中</span>`;return;}
  const d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
- el.innerHTML=`<span class="lb">出発まで</span><span class="u"><b>${d}</b><span>天</span></span><span class="u"><b>${hh}</b><span>時</span></span><span class="u"><b>${mm}</b><span>分</span></span>`;};tick();timer=setInterval(tick,20000);}
+ el.innerHTML=`<span class="lb">出發倒數</span><span class="u"><b>${d}</b><span>天</span></span><span class="u"><b>${hh}</b><span>時</span></span><span class="u"><b>${mm}</b><span>分</span></span>`;};tick();timer=setInterval(tick,20000);}
 const FLIGHTS=[
  {k:"去程",no:"JX360",date:"2027/1/9（六）",from:["KHH","高雄小港"],to:["UKB","神戶機場 T2"],dep:"08:25",arr:"12:15",dur:"2 小時 50 分",tip:"起飛前 2.5 小時到小港國際線。日本比台灣快 1 小時。"},
  {k:"回程",no:"JX361",date:"2027/1/15（五）",from:["UKB","神戶機場 T2"],to:["KHH","高雄小港"],dep:"13:15",arr:"16:00",dur:"3 小時 45 分",tip:"11:15 前到第 2 航廈，先退稅確認、再託運。"}];
@@ -1053,7 +1150,7 @@ function stayCard(i){const s=STAYS[i],h=HOTELS[s.k];return `<div class="hc-top">
   <div class="hf"><span class="chip ${s.bad?"shu":""}" style="margin:0">${s.cx}</span><a class="btn sm" href="#stay">詳細</a><a class="btn sm solid" href="${navUrl(h.q,"transit")}" target="_blank" rel="noopener">${ICON.nav}導航</a></div>`;}
 function homeView(){const t=todayIdx(),fi=store.get("kj-fl",0),hi=store.get("kj-hs",0);
  const L=[...getPack(),...getTodo()],tot=L.reduce((a,g)=>a+g.items.length,0),done=L.reduce((a,g)=>a+g.items.filter(x=>x.on).length,0);
- return `<section class="hero2">${mtnSvg(340)}<div class="ht"><div class="en2">JAPAN / 2027</div><h1>大阪・神戶</h1><p>1/9（六）— 1/15（五）・2 人・7 天 6 夜</p></div><div class="cd" id="cd"></div></section><div class="home-ov">
+ return `<header class="lt"><div class="en2">JAPAN / 2027</div><h1>大阪・神戶</h1><p>1/9（六）— 1/15（五）・2 人・7 天 6 夜</p><div class="cdrow" id="cd"></div></header><div>
  ${t>=0?`<a class="glass today" href="#${DAYS[t].id}"><span class="chip shu" style="margin:0">今天</span><b>${KN[t]}日目・${esc(DAYS[t].title)}</b>${I.chev}</a>`:""}
  <div class="glass"><div class="gh">${I.plane}<b>航班資訊</b><div class="seg2" role="tablist">${FLIGHTS.map((f,k)=>`<button type="button" data-fl="${k}" aria-pressed="${k===fi}">${f.k}</button>`).join("")}</div></div><div id="flb">${flightCard(FLIGHTS[fi])}</div></div>
  <div class="glass hc"><div class="gh">${I.bed}<b>住宿資訊</b></div><div id="hcb">${stayCard(hi)}</div></div>
@@ -1223,10 +1320,10 @@ function bindPrep(){const tab=store.get("kj-ptab","pack"),key=tab==="pack"?"kj-p
  document.getElementById("reset").onclick=()=>{try{localStorage.removeItem(key);if(tab==="pack")localStorage.removeItem("kj-list2");}catch(e){}route();};}
 
 /* ================= more ================= */
-function moreView(){const T=[["stay","住宿","bed","兩間飯店、地址、入退房"],["weather","天氣","cloud","大阪・京都・神戶預報"],["nearby","找附近","near","拉麵、廁所、置物櫃…"],["jp","日語會話","talk","12 句最常用"],["sos","緊急聯絡","sos","報警、救護、旅客熱線"]];
+function moreView(){const T=[["shop","購物清單","bag","想買的東西、價格換算"],["prep","行李・待辦","prep","打包清單、出發前待辦"],["stay","住宿","bed","兩間飯店、地址、入退房"],["weather","天氣","cloud","大阪・京都・神戶預報"],["nearby","找附近","near","拉麵、廁所、置物櫃…"],["jp","日語會話","talk","12 句最常用"],["sos","緊急聯絡","sos","報警、救護、旅客熱線"]];
  return banner("更多","MORE",`<g transform="translate(70 152) scale(.7)" fill="#b8402f"><path d="M-6 0 L-14 -90 L14 -90 L6 0Z M-20 -90 L20 -90 L20 -96 L-20 -96Z"/></g>`)+`<div class="ov"><div class="tiles">${T.map(([k,l,ic,s])=>`<a class="glass tile" href="#${k}"><span class="ti">${I[ic]}</span><b>${l}</b><span>${s}</span></a>`).join("")}
  <a class="glass tile" href="#read"><span class="ti">${I.tax}</span><b>退稅與機場</b><span>攻略 › 必讀</span></a></div>
- <p class="foot">關西冬旅 v3・資料存在這支手機</p></div>`;}
+ <p class="foot">關西冬旅・資料存在這支手機</p></div>`;}
 function jpView(){return `<h1 class="ttl">日語會話</h1><p class="lead">講不出來就把手機畫面給店員看。</p>`+jpCard().replace('<h2 class="sec">日文 12 句</h2>',"");}
 function sosView(){return `<h1 class="ttl">緊急聯絡</h1><p class="lead">在日本打這些號碼不用加國碼。</p>
  <div class="card shu"><div class="sos"><a href="tel:110"><b>110</b><span>警察（遺失、竊盜、事故）</span></a><a href="tel:119"><b>119</b><span>救護車・消防</span></a><a href="tel:05038162787"><b>050-3816-2787</b><span>訪日外國人旅客熱線（24 小時，可說中文）</span></a></div></div>
