@@ -1225,7 +1225,7 @@ function drawMap(i){const el=document.getElementById("map");if(!el)return;
  if(MAP){MAP.remove();MAP=null;MK={};}el.innerHTML="";
  const all=store.get("kj-mapall",false);
  MAP=L.map(el,{zoomControl:false,scrollWheelZoom:false});
- L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(MAP);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MAP);
  L.control.zoom({position:"topright"}).addTo(MAP);
  const pts=[];(all?DAYS.map((d,j)=>j):[i]).forEach(j=>{const line=[];let n=0;
   DAYS[j].stops.forEach((s,k)=>{if(s.mv)return;n++;if(!s.ll)return;line.push(s.ll);pts.push(s.ll);const hotel=s.q===HOTEL_OSAKA||s.q===HOTEL_KOBE;
