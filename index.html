@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>大阪・神戶七日行</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f2f2f7">
+<meta name="theme-color" content="#6f89a6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -608,9 +608,30 @@ details.g summary .no{background:var(--ai)}
 .bn{height:210px}.ov{margin-top:-58px}
 .hero2{height:330px}.home-ov{margin-top:-96px}
 .hero2 .hcd{position:absolute;left:20px;top:calc(140px + env(safe-area-inset-top,0px));z-index:1;margin:0}
-.hcd .lb{color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(20,30,50,.4)}
+.hcd .lb{display:none}
 .hcd .u{background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .glass,.card,details.g,.sc{background:rgba(255,255,255,.93);box-shadow:0 4px 16px rgba(15,23,42,.07)}
+
+/* v6: tinted background, concise */
+html,body{background:#9fb1c4}
+body{background:linear-gradient(180deg,#6f89a6 0px,#8fa4ba 420px,#b3c1cf 1100px,#c3cfdb 100%) fixed}
+.sec,.lead,.foot,.dg{color:#22303f}
+.lead{color:#34475a}.foot{color:#4b5d70}
+.days{background:rgba(143,164,186,.82)}
+.leg{color:#2f3f50}.leg svg{background:#a6b6c6;color:#2f3f50}
+.leg,.mvr{border-left-color:rgba(255,255,255,.7)}
+.mvr{background:rgba(255,255,255,.55);border-radius:12px;margin:6px 0 6px 12px;padding:8px 10px 8px 22px;border-left:0}
+.mvr .lic{margin-left:-34px;background:#fff}
+.mvr .mt,.mvr .d{color:#3a4a5a}
+.back{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+.ttl{color:#13202d}
+.sc .d,.mvr .d,.spot .tip{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.sc .d.open,.mvr .d.open,.spot .tip.open{display:block}
+.sc .d::after{content:""}
+details.dd{margin:8px 16px}
+details.dd summary{font-size:15px;padding:11px 14px}
+details.dd .gb{padding:0 14px 12px}
+.card.shu{background:rgba(255,255,255,.93)}
 </style>
 </head>
 <body>
@@ -1103,7 +1124,7 @@ function mtnSvg(h){const id="m"+(++__mid);
  <rect y="185" width="400" height="70" fill="url(#${id}f)"/>
  ${layer(250,52,53,.55,"#ffffff","#56687b","#7b8ea1",[8,26])}
  <g fill="#33414e" opacity=".9">${trees}</g>
- <rect y="235" width="400" height="65" fill="url(#${id}b)"/>
+ 
  ${flakes(18,5)}</g></svg>`;}
 function banner(title,en){return `<header class="bn">${mtnSvg(230)}<div class="tx"><div class="en2">${en}</div><h1>${title}</h1></div></header>`;}
 
@@ -1150,7 +1171,7 @@ const STAYS=[
 function flightCard(f){return `<div class="bpm"><div class="ap"><b>${f.from[0]}</b><span>${f.from[1]}</span><em>${f.dep}</em></div>
   <div class="mid"><span class="no">${f.no}</span><div class="dash">${I.plane}</div><span>${f.dur}</span></div>
   <div class="ap r"><b>${f.to[0]}</b><span>${f.to[1]}</span><em>${f.arr}</em></div></div>
-  <div class="tear"></div><div class="bpf"><span>${I.cal}${f.date}</span><span>星宇航空・經濟艙</span></div><p class="small" style="margin:6px 0 0">${f.tip}</p>`;}
+  <div class="tear"></div><div class="bpf"><span>${I.cal}${f.date}</span><span>星宇航空・經濟艙</span></div>`;}
 function stayCard(i){const s=STAYS[i],h=HOTELS[s.k];return `<div class="hc-top"><button class="arr" type="button" data-hs="-1" aria-label="上一間">‹</button><div class="hn"><b>${esc(h.short)}</b><span>${s.city}</span></div><span class="pg">${i+1}/2</span><button class="arr" type="button" data-hs="1" aria-label="下一間">›</button></div>
   <a class="addr" href="${mapUrl(h.q)}" target="_blank" rel="noopener">${I.pin}${h.jp.replace(/^〒\S+ /,"")}</a>
   <div class="io"><div><b>${s.in[0]}</b><span>入住 ${s.in[1]}</span></div><div class="nt">${I.moon}<span>${s.n} 晚</span></div><div class="r"><b>${s.out[0]}</b><span>退房 ${s.out[1]}</span></div></div>
@@ -1185,18 +1206,19 @@ function dayView(i){const d=DAYS[i],pts=routePts(i),urls=routeUrls(pts),h=d.stay
  <div class="days" role="tablist">${DAYS.map((x,j)=>`<button class="dp" role="tab" data-id="${x.id}" aria-selected="${j===i}">Day ${j+1}<small>${x.d}（${x.w}）</small></button>`).join("")}</div>
  <div class="dhead"><div class="stamp"><div><b>${i+1}</b><small>DAY</small></div></div><div><h1>${esc(d.title)}</h1><p>${d.d}（${d.w}）・${esc(d.area)}</p></div></div>
  <div class="tl2">${tl}</div>
- <div class="card ai"><h3>今天怎麼搭</h3><ol class="how">${d.how.map(x=>`<li>${x}</li>`).join("")}</ol></div>
- <div class="card"><h3>全天路線</h3><p class="small" style="margin:0">${pts.map(p=>esc(p.l)).join(" → ")}</p>
+ <details class="g dd"><summary>今天怎麼搭</summary><div class="gb"><ol class="how">${d.how.map(x=>`<li>${x}</li>`).join("")}</ol></div></details>
+ <details class="g dd"><summary>全天路線</summary><div class="gb"><p class="small" style="margin:0">${pts.map(p=>esc(p.l)).join(" → ")}</p>
   ${urls.map((u,k)=>`<a class="btn solid" href="${u}" target="_blank" rel="noopener">${ICON.nav}${urls.length>1?`路線第 ${k+1} 段`:"在 Google 地圖開啟"}</a>`).join(" ")}
-  <p class="small" style="margin:8px 0 0">多站路線打開後切成「步行」看順序；搭電車請用各站的「導航」。地圖上的點是大概位置。</p></div>
- <div class="card"><h3>注意</h3><ul class="li">${d.note.map(x=>`<li>${x}</li>`).join("")}</ul></div>
- <div class="card"><h3>吃什麼</h3><ul class="li">${d.food.map(f=>`<li><a href="${mapUrl(f.q)}" target="_blank" rel="noopener">${esc(f.n)}</a>　<span class="small">${esc(f.s)}</span></li>`).join("")}</ul></div>
- <div class="card"><h3>下雨的話</h3><p style="margin:0">${esc(d.rain)}</p></div>
- <div class="card"><h3>今晚住</h3>${h?`${esc(h.name)}<div class="small">${h.jp}</div><a class="btn" href="${navUrl(h.q,"transit")}" target="_blank" rel="noopener">${ICON.nav}導航回飯店</a>`:"回台灣"}</div>`;}
+  <p class="small" style="margin:8px 0 0">多站路線打開後切成「步行」看順序；搭電車請用各站的「導航」。地圖上的點是大概位置。</p></div></details>
+ <details class="g dd"><summary>注意</summary><div class="gb"><ul class="li">${d.note.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>
+ <details class="g dd"><summary>吃什麼</summary><div class="gb"><ul class="li">${d.food.map(f=>`<li><a href="${mapUrl(f.q)}" target="_blank" rel="noopener">${esc(f.n)}</a>　<span class="small">${esc(f.s)}</span></li>`).join("")}</ul></div></details>
+ <details class="g dd"><summary>下雨的話</summary><div class="gb"><p style="margin:0">${esc(d.rain)}</p></div></details>
+ <details class="g dd"><summary>今晚住</summary><div class="gb">${h?`${esc(h.name)}<div class="small">${h.jp}</div><a class="btn" href="${navUrl(h.q,"transit")}" target="_blank" rel="noopener">${ICON.nav}導航回飯店</a>`:"回台灣"}</div></details>`;}
 function bindDay(i){document.querySelectorAll(".dp").forEach(b=>b.onclick=()=>{location.hash=b.dataset.id;});const s=document.querySelector('.dp[aria-selected="true"]');if(s)s.scrollIntoView({inline:"center",block:"nearest"});
  document.getElementById("mall").onclick=()=>{store.set("kj-mapall",!store.get("kj-mapall",false));const b=document.getElementById("mall"),a=store.get("kj-mapall",false);b.textContent=a?"只看今天":"顯示全部行程";b.setAttribute("aria-pressed",a);drawMap(i);};
  document.querySelectorAll("[data-fly]").forEach(b=>b.onclick=()=>{const k=+b.dataset.fly,s=DAYS[i].stops[k];if(store.get("kj-mapall",false)){store.set("kj-mapall",false);document.getElementById("mall").textContent="顯示全部行程";drawMap(i);}
   if(MAP){MAP.setView(s.ll,16);if(MK[k])MK[k].openPopup();}document.querySelector(".mapbox").scrollIntoView({behavior:"smooth",block:"center"});});
+ document.querySelectorAll(".sc .d,.mvr .d,.spot .tip").forEach(d=>d.onclick=()=>d.classList.toggle("open"));
  drawMap(i);window.__lmap=()=>{if(document.getElementById("map"))drawMap(i);};}
 function drawMap(i){const el=document.getElementById("map");if(!el)return;
  if(!window.L){el.innerHTML=`<div class="mapfb">${window.__lerr?"地圖需要網路才能載入（行程內容不受影響）":"地圖載入中…"}</div>`;return;}
@@ -1241,9 +1263,10 @@ function guideView(){const c=store.get("kj-gcat","spot");
 function jpCard(){return `<h2 class="sec">日文 12 句</h2><div class="card">${JP.map(([j,r,z])=>`<div class="jp"><b>${j}</b><span>${r}</span><em>${z}</em></div>`).join("")}</div>`;}
 function bindGuide(){const re=()=>{document.getElementById("glist").innerHTML=glist();document.getElementById("jpx").innerHTML=store.get("kj-gcat","spot")==="read"?jpCard():"";wire();};
  const wire=()=>{document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const k=b.dataset.fav,F=favs(),j=F.indexOf(k);if(j>=0)F.splice(j,1);else F.push(k);store.set("kj-fav",F);if(store.get("kj-gcat")==="fav")re();else b.setAttribute("aria-pressed",j<0);});
-  document.querySelectorAll("details.g").forEach(d=>d.ontoggle=()=>{if(document.getElementById("gq").value)return;const s=[...document.querySelectorAll("details.g")].filter(x=>x.open).map(x=>+x.dataset.i);store.set("kj-gopen",s);});};
+  wireTips();document.querySelectorAll("details.g").forEach(d=>d.ontoggle=()=>{if(document.getElementById("gq").value)return;const s=[...document.querySelectorAll("details.g")].filter(x=>x.open).map(x=>+x.dataset.i);store.set("kj-gopen",s);});};
  document.querySelectorAll("[data-gc]").forEach(b=>b.onclick=()=>{store.set("kj-gcat",b.dataset.gc);document.querySelectorAll("[data-gc]").forEach(x=>x.setAttribute("aria-pressed",x===b));re();});
  document.getElementById("gq").oninput=re;wire();}
+function wireTips(){document.querySelectorAll(".spot .tip").forEach(d=>d.onclick=()=>d.classList.toggle("open"));}
 
 /* ================= shopping list ================= */
 const getShop=()=>store.get("kj-shop",[]);
