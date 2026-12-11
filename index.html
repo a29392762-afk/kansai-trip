@@ -602,6 +602,15 @@ details.g summary{padding:11px 14px;font-size:15.5px}
 details.g summary .no{background:var(--ai)}
 .how li::before{background:var(--ai)}
 .chip.shu{background:var(--shu-bg);color:var(--shu)}
+
+/* v5: mountain background back, compact cards */
+.bn::after,.hero2::after{display:block}
+.bn{height:210px}.ov{margin-top:-58px}
+.hero2{height:330px}.home-ov{margin-top:-96px}
+.hero2 .hcd{position:absolute;left:20px;top:calc(140px + env(safe-area-inset-top,0px));z-index:1;margin:0}
+.hcd .lb{color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(20,30,50,.4)}
+.hcd .u{background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.glass,.card,details.g,.sc{background:rgba(255,255,255,.93);box-shadow:0 4px 16px rgba(15,23,42,.07)}
 </style>
 </head>
 <body>
@@ -632,7 +641,7 @@ const DAYS=[
    {t:"13:15",n:"巴士「なにわマリンエアエクスプレス」→ 心齋橋",chip:"巴士",q:"心斎橋 長堀通 バス停",note:"¥1,000，不用預約、先到先坐，14:16 到心齋橋（長堀通）。趕不上就搭 14:35（15:36 到），或改搭電車（看下面「今天怎麼搭」）。準備 ¥1,000 現金。",nav:false,mv:true},
    {t:"14:30",n:"Comic&Books 寄放行李",q:HOTEL_OSAKA,note:"下車處走約 5 分鐘。15:00 後才能入住，先寄行李。",mode:"walking"},
    {t:"15:00",n:"心齋橋筋商店街・大丸・心齋橋 PARCO",q:"心斎橋筋商店街",note:"大丸、PARCO 就在商店街北段。藥妝、唐吉訶德同店滿 ¥5,000（未稅）可退稅，帶護照、明細 QR Code 收好。",mode:"walking"},
-   {t:"17:00",n:"道頓堀・固力果看板",q:"グリコサイン 道頓堀",note:"在戎橋上拍固力果跑跑人；天黑後燈全亮最好看。",mode:"walking"},
+   {t:"17:00",n:"道頓堀・戎橋夜景",q:"戎橋 道頓堀",note:"<b class=\"shu\">固力果看板 2026/12/1 起整修，用設計圍幕蓋住，2027 年春才重新點燈，這趟看不到本體</b>。還是可以在戎橋拍道頓堀的霓虹招牌、蟹道樂大螃蟹、くいだおれ太郎。",mode:"walking"},
    {t:"17:30",n:"道頓堀遊船（とんぼりリバークルーズ）",chip:"船",q:"とんぼりリバークルーズ",note:"售票處在唐吉訶德道頓堀店一樓河岸側，船程約 20 分鐘，每半小時一班。票價每人 ¥1,000–2,000（資料不一致，出發前看官網），可以官網預約。",mode:"walking"},
    {t:"18:30",n:"晚餐：章魚燒・大阪燒",q:"千房 道頓堀ビル店",note:"三選一或分著吃：章魚燒十八番、千房、美津の（大阪燒名店，常排隊）。",mode:"walking"},
    {t:"20:00",n:"法善寺橫丁＋弁才天 水果大福",q:"法善寺横丁",note:"石板小巷、法善寺的青苔不動明王，用水澆一下再拜。甜點走到千日前的弁才天（開到 22:30）。",mode:"walking"},
@@ -653,8 +662,8 @@ const DAYS=[
    {t:"09:15",n:"麦と麺助 排隊",q:"麦と麺助",note:"大阪拉麵排名第一的名店，11:00 開（週日到 16:00），<b class=\"shu\">開店前 1.5–2 小時就要排</b>。用食券機點餐，約 ¥1,700。",mode:"walking"},
    {t:"11:45",n:"（排不到的備案）New Babe 炸豬排",q:"とんかつニューベイブ 豊崎",note:"就在麦と麺助旁邊，11:00–19:30，常客滿，可以先訂位。",mode:"walking"},
    {t:"12:30",n:"Grand Front 大阪・LUCUA・阪急百貨",chip:"地鐵",q:"グランフロント大阪",note:"中津坐 1 站回「梅田」。大阪站周邊百貨、服飾、生活雜貨都在這。",mode:"transit"},
-   {t:"15:00",n:"HEP FIVE 摩天輪",q:"HEP FIVE 観覧車",note:"紅色摩天輪在商場 7 樓上車，約 15 分鐘一圈，每人 ¥1,000。",mode:"walking"},
-   {t:"16:15",n:"梅田藍天大廈 空中庭園展望台",q:"梅田スカイビル 空中庭園展望台",note:"9:30–22:30，大人約 ¥2,400（官網買約 ¥2,000）。1 月日落約 17:10，夕陽轉夜景一次看。從大阪站走約 10 分鐘。",mode:"walking"},
+   {t:"15:00",n:"HEP FIVE 摩天輪",q:"HEP FIVE 観覧車",note:"紅色摩天輪在商場 7 樓上車，約 15 分鐘一圈，每人 ¥1,000，11:00–23:00。2025/10–2026/4 整修過，已重新營業。",mode:"walking"},
+   {t:"16:15",n:"梅田藍天大廈 空中庭園展望台",q:"梅田スカイビル 空中庭園展望台",note:"9:30–22:30（22:00 最後入場），大人 ¥2,000。1 月日落約 17:10，夕陽轉夜景一次看。從大阪站走約 10 分鐘。",mode:"walking"},
    {t:"18:15",n:"晚餐：モリタ屋 壽喜燒（LUCUA 1100 10F）",q:"モリタ屋 ルクアイーレ店",note:"和牛壽喜燒，每人約 ¥10,000 起。<b class=\"shu\">一定要先上網訂位</b>，不然可能等 2 小時。",mode:"walking"},
    {t:"20:00",n:"サッポロ黒ラベル THE BAR",q:"サッポロ生ビール黒ラベル THE BAR OSAKA",note:"LINKS UMEDA 1 樓的站著喝啤酒吧，每人限 2 杯，營業到 23:00。",mode:"walking"},
    {t:"21:00",n:"回飯店",chip:"地鐵",q:HOTEL_OSAKA,note:"「梅田」搭御堂筋線往「なかもず」到「心斎橋」，約 10 分鐘。",mode:"transit",mv:true}],
@@ -672,7 +681,7 @@ const DAYS=[
   stops:[
    {t:"07:30",n:"心齋橋 → 淀屋橋 → 京阪電車",chip:"電車",q:"伏見稲荷駅",note:"約 1 小時。",mode:"transit",mv:true},
    {t:"08:30",n:"伏見稻荷大社 千本鳥居",q:"伏見稲荷大社",note:"越早人越少。只走千本鳥居往返約 45 分鐘，不必爬到山頂。",mode:"walking"},
-   {t:"10:30",n:"清水寺・二年坂・三年坂",chip:"電車",q:"清水寺",note:"本堂參拜 ¥500。坂道人很多，背包背前面。",mode:"transit"},
+   {t:"10:30",n:"清水寺・二年坂・三年坂",chip:"電車",q:"清水寺",note:"本堂參拜 ¥500，1 月 6:00–18:00。<b class=\"shu\">寺內的地主神社整修閉門中</b>。坂道人很多，背包背前面。",mode:"transit"},
    {t:"11:30",n:"GOKAGO 抹茶",q:"GOKAGO 清水 京都",note:"清水寺旁，10:30 開，現場刷抹茶給你看，常排隊。",mode:"walking"},
    {t:"12:15",n:"祇園午餐・八坂神社・花見小路",q:"八坂神社",note:"花見小路禁止拍舞妓、禁止進私人巷弄。",mode:"walking"},
    {t:"14:00",n:"藍瓶咖啡 京都店",q:"ブルーボトルコーヒー 京都カフェ",note:"南禪寺旁的老町家咖啡廳，8:00–18:00。八坂神社過去搭計程車約 10 分鐘，或走 25 分鐘。",mode:"transit"},
@@ -726,7 +735,7 @@ const DAYS=[
    {t:"16:45",n:"南京町",q:"南京町",note:"神戶中華街。老祥記豚饅（一個約 ¥100）先墊肚子，晚餐別吃太飽。",mode:"walking"},
    {t:"17:15",n:"元町商店街",q:"元町商店街",note:"有屋頂的老商店街，甜點、雜貨、伴手禮。",mode:"walking"},
    {t:"17:45",n:"美利堅公園・神戶港塔",q:"メリケンパーク",note:"天黑後港塔點燈，「BE KOBE」字牌拍照。想上塔：展望 ¥1,000、含屋上 ¥1,200（9:00–23:00）。",mode:"walking"},
-   {t:"18:15",n:"Harborland 夜景・umie・摩天輪",q:"神戸ハーバーランド umie",note:"港灣對岸看港塔夜景，umie 可以補買東西。",mode:"walking"},
+   {t:"18:15",n:"Harborland 夜景・umie・摩天輪",q:"神戸ハーバーランド umie",note:"港灣對岸看港塔夜景。Mosaic 冬季燈飾開到 1/31；摩天輪 10:00–22:00、¥800。umie 可以補買東西。",mode:"walking"},
    {t:"19:15",n:"晚餐：神戶牛鐵板燒（三宮）",q:"神戸ビーフ 鉄板焼 三宮",note:"每人約 ¥10,000–15,000，<b class=\"shu\">要先訂 1/13 19:15</b>。認明「神戸ビーフ」認證。吃完走回 Canvas 入住。",mode:"transit"}],
   how:["飯店 → AUN COFFEE：用 Google Maps 走約 20 分鐘，或搭御堂筋線到「なんば」走 8 分鐘。",
    "AUN → 道具屋筋 → 高島屋 → Namba Parks／Namba CITY：全部走路，在難波站周邊。",
@@ -749,7 +758,7 @@ const DAYS=[
    {t:"12:00",n:"有馬午餐",q:"有馬温泉 ランチ",note:"溫泉街上有蕎麥麵、神戶牛丼、可樂餅。",mode:"walking"},
    {t:"13:15",n:"銀の湯（銀泉）",q:"有馬温泉 銀の湯",note:"透明的碳酸泉，平日 ¥550；兩館共通券 ¥1,200。只想泡一家就跳過這站，多逛街。",mode:"walking"},
    {t:"14:15",n:"走到纜車站 → 六甲有馬纜車上山",chip:"纜車",q:"六甲有馬ロープウェー 有馬温泉駅",note:"有馬溫泉站在溫泉街上方，走約 15 分鐘上坡。單程 ¥1,400，約 12 分鐘到六甲山頂站。平日末班約 17:30，風大會停駛。",mode:"walking",mv:true},
-   {t:"15:15",n:"六甲 Garden Terrace・六甲枝垂れ展望台",q:"六甲ガーデンテラス",note:"山頂站搭六甲山上巴士過去。<b class=\"shu\">一到山頂先拍山上巴士時刻表</b>，冬天班次少。六甲枝垂れ門票約 ¥1,000。",mode:"transit"},
+   {t:"15:15",n:"六甲 Garden Terrace・六甲枝垂れ展望台",q:"六甲ガーデンテラス",note:"山頂站搭六甲山上巴士過去。<b class=\"shu\">一到山頂先拍山上巴士時刻表</b>，冬天班次少。六甲枝垂れ門票 ¥1,000（只收現金）。",mode:"transit"},
    {t:"17:00",n:"看夕陽・山上晚餐",q:"六甲ガーデンテラス",note:"1 月日落約 17:15。Garden Terrace 有餐廳，天黑前先吃飯，山上很冷。",nav:false},
    {t:"18:15",n:"Garden Terrace 夜景",q:"六甲ガーデンテラス",note:"神戶到大阪灣一路的燈海，日本三大夜景之一。",nav:false},
    {t:"18:45",n:"天覽台（六甲纜車山上站）",q:"天覧台 六甲山",note:"山上巴士到「六甲ケーブル山上駅」，站旁就是天覽台，正面看神戶市區夜景。",mode:"transit"},
@@ -965,13 +974,13 @@ const DCOL=["#24406b","#b8402f","#a8834a","#3f7d5a","#7a4f9a","#2f8a9a","#c06a2b
 
 /* hours/prices checked 2026/12; ic = the character on the stamp */
 const SPOTS=[
- {c:"spot",ic:"道",n:"道頓堀・固力果看板",a:"難波",day:0,h:"全天",p:"免費",s:"1 小時",q:"グリコサイン 道頓堀",tip:"在戎橋上拍跑跑人，天黑後燈全亮最好看。"},
+ {c:"spot",ic:"道",n:"道頓堀・戎橋",a:"難波",day:0,h:"全天",p:"免費",s:"1 小時",q:"戎橋 道頓堀",tip:"固力果看板整修中（2026/12/1 起圍幕，2027 春重新點燈），旅程期間看不到。改拍其他霓虹招牌、蟹道樂、くいだおれ太郎。"},
  {c:"spot",ic:"船",n:"道頓堀遊船 とんぼりリバークルーズ",a:"難波",day:0,h:"平日 13:00–21:00・週末 11:00 起",p:"約 ¥1,000–1,500",s:"20 分",q:"とんぼりリバークルーズ",tip:"票價各網站寫法不同，現場為準。售票在唐吉訶德道頓堀店旁河岸。"},
  {c:"spot",ic:"法",n:"法善寺橫丁",a:"難波",day:0,h:"全天",p:"免費",s:"20 分",q:"法善寺横丁",tip:"青苔不動明王：先用水澆一下再拜。"},
- {c:"spot",ic:"空",n:"梅田藍天大廈 空中庭園",a:"梅田",day:1,h:"9:30–22:30",p:"約 ¥2,000–2,400",s:"1 小時",q:"梅田スカイビル 空中庭園展望台",u:"https://www.kuchu-teien.com/",tip:"1 月日落約 17:10，16:30 前上去看夕陽轉夜景。"},
+ {c:"spot",ic:"空",n:"梅田藍天大廈 空中庭園",a:"梅田",day:1,h:"9:30–22:30",p:"¥2,000",s:"1 小時",q:"梅田スカイビル 空中庭園展望台",u:"https://www.kuchu-teien.com/",tip:"1 月日落約 17:10，16:30 前上去看夕陽轉夜景。"},
  {c:"spot",ic:"輪",n:"HEP FIVE 紅色摩天輪",a:"梅田",day:1,h:"11:00–23:00",p:"¥1,000",s:"15 分",q:"HEP FIVE 観覧車",u:"https://www.hepfive.jp/ferriswheel/",tip:"7 樓上車，一圈約 15 分，車廂有暖氣。"},
  {c:"spot",ic:"稲",n:"伏見稻荷大社 千本鳥居",a:"京都",day:2,h:"24 小時",p:"免費",s:"1 小時",q:"伏見稲荷大社",u:"https://inari.jp/",tip:"越早人越少，走千本鳥居往返就好，不必上山頂。"},
- {c:"spot",ic:"清",n:"清水寺・二三年坂",a:"京都",day:2,h:"約 6:00–18:00",p:"¥500",s:"1 小時",q:"清水寺",u:"https://www.kiyomizudera.or.jp/",tip:"坂道人多，背包背前面。"},
+ {c:"spot",ic:"清",n:"清水寺・二三年坂",a:"京都",day:2,h:"6:00–18:00（1 月）",p:"¥500",s:"1 小時",q:"清水寺",u:"https://www.kiyomizudera.or.jp/",tip:"寺內地主神社整修閉門中，本堂與舞台正常參拜。坂道人多，背包背前面。"},
  {c:"spot",ic:"祇",n:"八坂神社・花見小路",a:"京都",day:2,h:"24 小時",p:"免費",s:"45 分",q:"八坂神社",u:"https://www.yasaka-jinja.or.jp/",tip:"花見小路禁止拍舞妓、禁止進私人巷弄。"},
  {c:"spot",ic:"錦",n:"錦市場",a:"京都",day:2,h:"約 10:00–17:00（各店不同）",p:"免費",s:"1 小時",q:"錦市場",tip:"禁止邊走邊吃，在店門口吃完。"},
  {c:"spot",ic:"黒",n:"黑門市場",a:"日本橋",day:3,h:"約 9:00–17:00（各店不同）",p:"免費",s:"1.5 小時",q:"黒門市場",tip:"觀光價偏高，挑著吃；魚豊週日休。"},
@@ -986,8 +995,8 @@ const SPOTS=[
  {c:"spot",ic:"金",n:"有馬溫泉 金の湯",a:"有馬",day:5,h:"8:00–22:00（第 2、4 個週二休）",p:"平日 ¥650・週末 ¥800",s:"1 小時",q:"有馬本温泉 金の湯",tip:"茶褐色鐵泉，日本三古泉之一。與銀の湯兩館共通券 ¥1,200。"},
  {c:"spot",ic:"銀",n:"有馬溫泉 銀の湯",a:"有馬",day:5,h:"出發前確認（第 1、3 個週二休）",p:"平日 ¥550・週末 ¥700",s:"45 分",q:"有馬温泉 銀の湯",tip:"透明碳酸泉，和金の湯走路 5 分鐘。"},
  {c:"spot",ic:"索",n:"六甲有馬纜車",a:"有馬 → 六甲山",day:5,h:"9:30 起・平日末班約 17:30",p:"單程 ¥1,400",s:"12 分",q:"六甲有馬ロープウェー 有馬温泉駅",tip:"風大會停駛，停駛就從有馬搭巴士回三宮。"},
- {c:"spot",ic:"夜",n:"六甲 Garden Terrace・天覽台夜景",a:"六甲山",day:5,h:"出發前確認",p:"免費（六甲枝垂れ約 ¥1,000）",s:"2–3 小時",q:"六甲ガーデンテラス",tip:"日本三大夜景。山上很冷，山上巴士班次少，先拍時刻表。"},
- {c:"spot",ic:"役",n:"神戶市役所 24F 展望大廳（雨備）",a:"三宮",day:5,h:"出發前確認",p:"免費",s:"30 分",q:"神戸市役所 1号館 24階 展望ロビー",tip:"六甲山去不了時的免費夜景，1 號館搭電梯到 24 樓。"},
+ {c:"spot",ic:"夜",n:"六甲 Garden Terrace・天覽台夜景",a:"六甲山",day:5,h:"約 9:30–21:00（依季節）",p:"免費（六甲枝垂れ ¥1,000 現金）",s:"2–3 小時",q:"六甲ガーデンテラス",tip:"日本三大夜景。山上很冷，山上巴士班次少，先拍時刻表。"},
+ {c:"spot",ic:"役",n:"神戶市役所 24F 展望大廳（雨備）",a:"三宮",day:5,h:"開到 22:00",p:"免費",s:"30 分",q:"神戸市役所 1号館 24階 展望ロビー",tip:"六甲山去不了時的免費夜景，1 號館搭電梯到 24 樓。"},
  {c:"spot",ic:"居",n:"舊居留地",a:"元町",day:6,h:"全天",p:"免費",s:"1 小時",q:"旧居留地 神戸",tip:"石造洋館街，適合最後一天早上散步。"},
  {c:"shop",ic:"心",n:"心齋橋筋商店街",a:"心齋橋",day:0,h:"約 10:00–21:00（各店不同）",p:"多數店可",s:"1.5 小時",q:"心斎橋筋商店街",tip:"有屋頂，下雨也能逛。藥妝同店滿 ¥5,000（未稅）可退稅。"},
  {c:"shop",ic:"丸",n:"大丸心齋橋・心齋橋 PARCO",a:"心齋橋",day:0,h:"約 10:00–20:00",p:"可",s:"1 小時",q:"大丸心斎橋店"},
@@ -1098,8 +1107,6 @@ function mtnSvg(h){const id="m"+(++__mid);
  ${flakes(18,5)}</g></svg>`;}
 function banner(title,en){return `<header class="bn">${mtnSvg(230)}<div class="tx"><div class="en2">${en}</div><h1>${title}</h1></div></header>`;}
 
-/* v4: plain large-title headers */
-function banner(title,en){return `<header class="lt"><div class="en2">${en}</div><h1>${title}</h1></header>`;}
 
 /* ================= routing ================= */
 const NAV=[["home","首頁"],["plan","行程"],["guide","攻略"],["money","記帳"],["more","更多"]];
@@ -1150,12 +1157,10 @@ function stayCard(i){const s=STAYS[i],h=HOTELS[s.k];return `<div class="hc-top">
   <div class="hf"><span class="chip ${s.bad?"shu":""}" style="margin:0">${s.cx}</span><a class="btn sm" href="#stay">詳細</a><a class="btn sm solid" href="${navUrl(h.q,"transit")}" target="_blank" rel="noopener">${ICON.nav}導航</a></div>`;}
 function homeView(){const t=todayIdx(),fi=store.get("kj-fl",0),hi=store.get("kj-hs",0);
  const L=[...getPack(),...getTodo()],tot=L.reduce((a,g)=>a+g.items.length,0),done=L.reduce((a,g)=>a+g.items.filter(x=>x.on).length,0);
- return `<header class="lt"><div class="en2">JAPAN / 2027</div><h1>大阪・神戶</h1><p>1/9（六）— 1/15（五）・2 人・7 天 6 夜</p><div class="cdrow" id="cd"></div></header><div>
+ return `<section class="hero2">${mtnSvg(330)}<div class="ht"><div class="en2">JAPAN / 2027</div><h1>大阪・神戶</h1><p>1/9（六）— 1/15（五）・2 人・7 天 6 夜</p></div><div class="cdrow hcd" id="cd"></div></section><div class="home-ov">
  ${t>=0?`<a class="glass today" href="#${DAYS[t].id}"><span class="chip shu" style="margin:0">今天</span><b>${KN[t]}日目・${esc(DAYS[t].title)}</b>${I.chev}</a>`:""}
  <div class="glass"><div class="gh">${I.plane}<b>航班資訊</b><div class="seg2" role="tablist">${FLIGHTS.map((f,k)=>`<button type="button" data-fl="${k}" aria-pressed="${k===fi}">${f.k}</button>`).join("")}</div></div><div id="flb">${flightCard(FLIGHTS[fi])}</div></div>
  <div class="glass hc"><div class="gh">${I.bed}<b>住宿資訊</b></div><div id="hcb">${stayCard(hi)}</div></div>
- <h2 class="sec">七日行程</h2>
- <div class="glass" style="padding:4px 16px">${DAYS.map((d,i)=>`<a class="dl${i===t?" today":""}" href="#${d.id}"><span class="k">${KN[i]}日目<small>${d.d}</small></span><span><b>${esc(d.title)}</b><span>${esc(d.area)}</span></span><i>›</i></a>`).join("")}</div>
  <a class="glass prog" href="#prep"><div><b>出發準備</b><span class="small">行李＋待辦 ${done}/${tot}</span></div><div class="bar"><i style="width:${tot?Math.round(done/tot*100):0}%"></i></div>${I.chev}</a>
  <p class="foot">票價與營業時間查詢於 2026 年 12 月，出發前一週再對照官網。</p></div>`;}
 function bindHome(){document.querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>{const k=+b.dataset.fl;store.set("kj-fl",k);document.getElementById("flb").innerHTML=flightCard(FLIGHTS[k]);document.querySelectorAll("[data-fl]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
